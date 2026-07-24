@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jobs with Qadir</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+color:white;
+background:black;
+background-size:cover;
+background-position:center;
+transition:0.4s;
+}
+
+/* HEADER */
+header{
+background:#111;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+/* CONTAINER */
+.container{
+padding:15px;
+padding-bottom:80px;
+}
+
+.hidden{display:none}
+
+/* CARD */
+.card{
+background:rgba(0,0,0,0.6);
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+/* INPUT */
+input,textarea,select{
+width:100%;
+padding:10px;
+margin:5px 0;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:#00bcd4;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* JOB */
+.job img{
+width:100%;
+border-radius:10px;
+}
+
+/* NAV */
+.nav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#111;
+display:flex;
+justify-content:space-around;
+padding:10px;
+}
+
+/* TABS */
+.tabs button{
+margin:5px;
+background:#333;
+}
+
+.activeTab{
+background:#00bcd4 !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Jobs with Qadir</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="card">
+<h3>Admin Login</h3>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<div class="tabs">
+<button onclick="openTab('jobsTab',this)">Jobs</button>
+<button onclick="openTab('wallTab',this)">Wallpapers</button>
+<button onclick="openTab('settingsTab',this)">Settings</button>
+</div>
+
+<!-- JOB TAB -->
+<div id="jobsTab" class="tab card">
+<h3>Add Job</h3>
+<input id="title" placeholder="Title">
+<textarea id="desc"></textarea>
+<input type="file" id="img">
+<button onclick="addJob()">Add Job</button>
+</div>
+
+<!-- WALLPAPER TAB -->
+<div id="wallTab" class="tab card hidden">
+
+<h3>Wallpaper URL</h3>
+<input id="bgUrl">
+<button onclick="setBG()">Apply</button>
+
+<h3>Upload from Gallery</h3>
+<input type="file" id="bgFile">
+<button onclick="uploadBG()">Upload</button>
+
+<h3>Size</h3>
+<select id="bgSize" onchange="changeBGSize()">
+<option value="cover">Cover</option>
+<option value="contain">Contain</option>
+<option value="auto">Auto</option>
+</select>
+
+<h3>Position</h3>
+<select id="bgPos" onchange="changePos()">
+<option value="center">Center</option>
+<option value="top">Top</option>
+<option value="bottom">Bottom</option>
+</select>
+
+<h3>Repeat</h3>
+<select id="bgRepeat" onchange="changeRepeat()">
+<option value="no-repeat">No Repeat</option>
+<option value="repeat">Repeat</option>
+</select>
+
+<h3>Dark Overlay</h3>
+<input type="range" min="0" max="0.8" step="0.1" id="overlay" onchange="changeOverlay()">
+
+</div>
+
+<!-- SETTINGS -->
+<div id="settingsTab" class="tab card hidden">
+<h3>Change Password</h3>
+<input id="newPass">
+<button onclick="changePass()">Update</button>
+</div>
+
+</div>
+
+<!-- JOB LIST -->
+<h2>Jobs</h2>
+<div id="jobs"></div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+<button onclick="showLogin()">Login</button>
+<button onclick="showDash()">Dashboard</button>
+</div>
+
+<script>
+
+let admin="admin";
+let password=localStorage.getItem("pass") || "1234";
+
+/* MULTIPLE JOB STORAGE */
+let jobs=JSON.parse(localStorage.getItem("jobs")) || [];
+
+/* LOGIN */
+function login(){
+let u=user.value;
+let p=pass.value;
+
+if(u===admin && p===password){
+alert("Login Success");
+dashboard.classList.remove("hidden");
+}else{
+alert("Wrong");
+}
+}
+
+/* PASSWORD */
+function changePass(){
+password=newPass.value;
+localStorage.setItem("pass",password);
+alert("Updated");
+}
+
+/* ADD MULTIPLE JOBS */
+function addJob(){
+
+let title=document.getElementById("title").value;
+let desc=document.getElementById("desc").value;
+let file=document.getElementById("img").files[0];
+
+let reader=new FileReader();
+
+reader.onload=function(){
+jobs.push({
+title:title,
+desc:desc,
+img:reader.result
+});
+
+localStorage.setItem("jobs",JSON.stringify(jobs));
+showJobs();
+}
+
+if(file) reader.readAsDataURL(file);
+}
+
+/* SHOW JOBS */
+function showJobs(){
+let html="";
+
+jobs.forEach((j,i)=>{
+html+=`
+<div class="card job">
+<h3>${j.title}</h3>
+<p>${j.desc}</p>
+<img src="${j.img}">
+<button onclick="editJob(${i})">Edit</button>
+<button onclick="del(${i})">Delete</button>
+</div>
+`;
+});
+
+document.getElementById("jobs").innerHTML=html;
+}
+
+/* DELETE */
+function del(i){
+jobs.splice(i,1);
+localStorage.setItem("jobs",JSON.stringify(jobs));
+showJobs();
+}
+
+/* EDIT */
+function editJob(i){
+let j=jobs[i];
+title.value=j.title;
+desc.value=j.desc;
+del(i);
+}
+
+/* WALLPAPER SYSTEM */
+function setBG(){
+let url=bgUrl.value;
+document.body.style.backgroundImage=`url('${url}')`;
+localStorage.setItem("bg",url);
+}
+
+function uploadBG(){
+let file=bgFile.files[0];
+let reader=new FileReader();
+
+reader.onload=function(){
+document.body.style.backgroundImage=`url('${reader.result}')`;
+localStorage.setItem("bg",reader.result);
+}
+if(file) reader.readAsDataURL(file);
+}
+
+/* SIZE */
+function changeBGSize(){
+let val=bgSize.value;
+document.body.style.backgroundSize=val;
+localStorage.setItem("size",val);
+}
+
+/* POSITION */
+function changePos(){
+let val=bgPos.value;
+document.body.style.backgroundPosition=val;
+localStorage.setItem("pos",val);
+}
+
+/* REPEAT */
+function changeRepeat(){
+let val=bgRepeat.value;
+document.body.style.backgroundRepeat=val;
+localStorage.setItem("rep",val);
+}
+
+/* OVERLAY */
+function changeOverlay(){
+let val=overlay.value;
+document.body.style.backgroundColor=`rgba(0,0,0,${val})`;
+localStorage.setItem("overlay",val);
+}
+
+/* LOAD SAVED */
+let bg=localStorage.getItem("bg");
+if(bg) document.body.style.backgroundImage=`url('${bg}')`;
+
+let size=localStorage.getItem("size");
+if(size) document.body.style.backgroundSize=size;
+
+let pos=localStorage.getItem("pos");
+if(pos) document.body.style.backgroundPosition=pos;
+
+let rep=localStorage.getItem("rep");
+if(rep) document.body.style.backgroundRepeat=rep;
+
+let overlayVal=localStorage.getItem("overlay");
+if(overlayVal) document.body.style.backgroundColor=`rgba(0,0,0,${overlayVal})`;
+
+/* NAV */
+function showLogin(){ login.classList.remove("hidden"); }
+function showDash(){ dashboard.classList.remove("hidden"); }
+
+/* TABS */
+function openTab(id,btn){
+document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("activeTab"));
+btn.classList.add("activeTab");
+}
+
+showJobs();
+
+</script>
+
+</body>
+</html>
