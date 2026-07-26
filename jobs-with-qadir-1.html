@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs with Qadir — Find Your Next Role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --navy-2:#123B6D;
+    --gold:#C9A227;
+    --gold-light:#E8C766;
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --text:#1A2332;
+    --text-mute:#5B6B82;
+    --line:#E2E7EF;
+    --success:#1E8E5A;
+    --danger:#C0392B;
+    --radius:10px;
+    --shadow:0 4px 18px rgba(11,31,58,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .hidden{display:none !important;}
+  img{max-width:100%;}
+
+  /* ---------- Seal / Signature element ---------- */
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:50%;
+    background:conic-gradient(var(--gold) 0 25%, var(--gold-light) 0 50%, var(--gold) 0 75%, var(--gold-light) 0 100%);
+    border:2px solid var(--navy);
+    font-size:11px;font-weight:800;color:var(--navy);
+    box-shadow:0 0 0 2px #fff, 0 0 0 3px var(--gold);
+    flex-shrink:0;
+  }
+
+  /* ---------- Top Nav ---------- */
+  header.topnav{
+    background:var(--navy);
+    color:#fff;
+    padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:40;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:.2px;}
+  .brand small{display:block;font-family:'Inter';font-weight:500;font-size:11px;color:var(--gold-light);letter-spacing:1.5px;text-transform:uppercase;}
+  .navlinks{display:flex;gap:22px;align-items:center;}
+  .navlinks button{
+    background:transparent;color:#dbe4f2;font-weight:600;font-size:14.5px;padding:8px 6px;
+    border-bottom:2px solid transparent;
+  }
+  .navlinks button.active,.navlinks button:hover{color:#fff;border-color:var(--gold);}
+  .btn{
+    padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px;transition:.15s;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.4)!important;color:#fff;}
+  .btn-outline:hover{border-color:#fff!important;}
+  .btn-navy{background:var(--navy);color:#fff;}
+  .btn-navy:hover{background:var(--navy-2);}
+  .btn-danger{background:#fdecea;color:var(--danger);}
+  .btn-danger:hover{background:var(--danger);color:#fff;}
+  .btn-ghost{background:var(--line);color:var(--text);}
+  .btn-ghost:hover{background:#d5dce6;}
+  .btn-sm{padding:6px 12px;font-size:12.5px;border-radius:6px;}
+
+  /* ---------- Hero (public) ---------- */
+  .hero{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #1a4a86 100%);
+    color:#fff;padding:64px 32px 84px;text-align:center;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle at 20% 30%, rgba(201,162,39,0.12) 0, transparent 40%),
+                      radial-gradient(circle at 80% 70%, rgba(201,162,39,0.10) 0, transparent 45%);
+  }
+  .hero-brand{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;margin-bottom:18px;}
+  .hero-seal{width:56px;height:56px;font-size:22px;box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--gold), 0 12px 30px rgba(0,0,0,0.3);}
+  .hero-title{font-size:44px;font-weight:800;letter-spacing:.3px;position:relative;}
+  .hero-title::after{
+    content:"";display:block;width:70px;height:3px;background:var(--gold);margin:12px auto 0;border-radius:3px;
+  }
+  .hero-success-en{color:#fff;font-size:16.5px;font-weight:600;margin-bottom:2px;position:relative;}
+  .hero-success-ur{color:var(--gold-light);font-size:17px;font-weight:600;margin-bottom:30px;position:relative;direction:rtl;font-family:'Noto Nastaliq Urdu','Inter',sans-serif;}
+  .searchbar{
+    max-width:720px;margin:0 auto;background:#fff;border-radius:12px;padding:8px;
+    display:flex;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,0.25);position:relative;flex-wrap:wrap;
+  }
+  .searchbar input,.searchbar select{
+    border:none;outline:none;padding:12px 14px;font-size:14.5px;font-family:inherit;color:var(--text);flex:1;min-width:140px;
+  }
+  .searchbar select{border-left:1px solid var(--line);flex:0 0 170px;}
+  .searchbar button{background:var(--gold);color:var(--navy);font-weight:700;padding:12px 24px;border-radius:8px;}
+
+  /* ---------- Main layout ---------- */
+  main{max-width:1180px;margin:0 auto;padding:36px 24px 80px;}
+  .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .section-title h2{font-size:22px;}
+  .section-title .count{color:var(--text-mute);font-size:13.5px;}
+
+  .job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+  .job-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:0;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:0;
+    transition:transform .15s, box-shadow .15s;position:relative;overflow:hidden;
+  }
+  .job-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,31,58,0.14);}
+  .job-card .thumb{width:100%;height:130px;object-fit:cover;background:#EEF2F8;display:block;}
+  .job-card .thumb-placeholder{width:100%;height:60px;background:linear-gradient(135deg,var(--navy),var(--navy-2));}
+  .job-card .cardbody{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .job-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .job-card h3{font-size:16.5px;color:var(--navy);}
+  .job-card .company{color:var(--text-mute);font-size:13.5px;font-weight:600;}
+  .job-card .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-mute);}
+  .tag{background:#EEF2F8;padding:4px 9px;border-radius:20px;font-weight:600;}
+  .tag.cat{background:#E9F3EE;color:var(--success);}
+  .tag.posts{background:#FDF3DC;color:#8a6d1a;}
+  .desc{font-size:13.5px;color:var(--text-mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .job-card .bottom{display:flex;justify-content:flex-end;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);}
+  .empty-state{text-align:center;padding:60px 20px;color:var(--text-mute);}
+  .empty-state .seal{width:44px;height:44px;font-size:18px;margin-bottom:14px;}
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(11,20,35,0.55);display:flex;align-items:center;justify-content:center;
+    z-index:100;padding:20px;
+  }
+  .modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 30px 60px rgba(0,0,0,0.3);}
+  .modal-header{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;}
+  .modal-header h2{font-size:19px;color:var(--navy);}
+  .modal-header .company{color:var(--text-mute);font-size:13.5px;margin-top:2px;}
+  .modal-close{background:none;font-size:20px;color:var(--text-mute);line-height:1;}
+  .modal-body{padding:22px 26px;}
+  .modal-body .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .modal-body h4{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-mute);margin:14px 0 6px;}
+  .modal-body p{font-size:14.5px;color:var(--text);white-space:pre-wrap;}
+  .modal-footer{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;}
+
+  /* ---------- Login screen ---------- */
+  .login-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+  .login-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:38px 34px;max-width:380px;width:100%;}
+  .login-card .seal{width:40px;height:40px;font-size:16px;margin-bottom:14px;}
+  .login-card h2{color:var(--navy);margin-bottom:4px;}
+  .login-card p.sub{color:var(--text-mute);font-size:13.5px;margin-bottom:22px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--text-mute);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;font-size:14.5px;font-family:inherit;outline:none;
+    transition:border .15s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy-2);}
+  .field textarea{min-height:100px;resize:vertical;}
+  .error-msg{background:#fdecea;color:var(--danger);padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px;}
+  .success-msg{background:#e9f7ef;color:var(--success);padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px;}
+  .hint{font-size:12px;color:var(--text-mute);margin-top:16px;text-align:center;}
+
+  /* ---------- Admin shell ---------- */
+  .admin-shell{display:flex;min-height:calc(100vh - 66px);}
+  .sidebar{
+    width:230px;background:var(--navy);color:#dbe4f2;flex-shrink:0;padding:22px 14px;
+  }
+  .sidebar .stitle{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#7f93b3;margin:18px 10px 8px;}
+  .sidebar button{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#c7d4ea;
+    padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;margin-bottom:2px;
+  }
+  .sidebar button.active{background:rgba(255,255,255,0.1);color:#fff;}
+  .sidebar button:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .admin-content{flex:1;padding:30px 34px;max-width:1100px;}
+  .admin-content h1{font-size:23px;color:var(--navy);margin-bottom:4px;}
+  .admin-content .sub{color:var(--text-mute);font-size:13.5px;margin-bottom:26px;}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:30px;}
+  .stat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);}
+  .stat-card .num{font-size:26px;font-weight:800;color:var(--navy);font-family:'Sora';}
+  .stat-card .label{font-size:12.5px;color:var(--text-mute);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:24px;}
+  .panel h3{font-size:16px;color:var(--navy);margin-bottom:16px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-grid .full{grid-column:1/-1;}
+
+  /* ---------- Tabular job form ---------- */
+  .job-table-form{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .job-table-form tr{border-bottom:1px solid var(--line);}
+  .job-table-form tr:last-child{border-bottom:none;}
+  .job-table-form td{padding:0;vertical-align:middle;}
+  .job-table-form td.label-cell{
+    background:#F5F7FA;font-weight:700;font-size:13px;color:var(--navy);padding:13px 16px;
+    width:220px;border-right:1px solid var(--line);
+  }
+  .job-table-form td.input-cell{padding:8px 14px;}
+  .job-table-form td.input-cell input,.job-table-form td.input-cell select,.job-table-form td.input-cell textarea{
+    width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:7px;font-size:14px;font-family:inherit;outline:none;
+  }
+  .job-table-form td.input-cell input:focus,.job-table-form td.input-cell select:focus,.job-table-form td.input-cell textarea:focus{border-color:var(--navy-2);}
+  .native-file-input{
+    width:100%;padding:10px;border:1.5px dashed var(--line);border-radius:8px;font-size:13.5px;
+    background:#FAFBFD;cursor:pointer;
+  }
+  .native-file-input::file-selector-button{
+    background:var(--navy);color:#fff;border:none;padding:8px 14px;border-radius:6px;
+    font-weight:700;font-size:13px;margin-right:10px;cursor:pointer;
+  }
+  @media(max-width:600px){
+    .job-table-form, .job-table-form tbody, .job-table-form tr, .job-table-form td.label-cell, .job-table-form td.input-cell{
+      display:block;width:100%;
+    }
+    .job-table-form td.label-cell{border-right:none;border-bottom:1px solid var(--line);padding:10px 14px 6px;}
+    .job-table-form td.input-cell{padding:6px 14px 12px;}
+    .job-table-form tr{margin-bottom:2px;}
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead th{text-align:left;padding:10px 12px;background:#F5F7FA;color:var(--text-mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid var(--line);}
+  tbody td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  tbody tr:hover{background:#FAFBFD;}
+  .row-actions{display:flex;gap:6px;}
+  .badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge.on{background:#e9f7ef;color:var(--success);}
+  .badge.off{background:#eef2f8;color:var(--text-mute);}
+
+  .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .swatch{width:56px;height:56px;border-radius:10px;cursor:pointer;border:3px solid transparent;position:relative;}
+  .swatch.selected{border-color:var(--navy);}
+  .swatch.selected::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+
+  footer{background:var(--navy);color:#9fb0cb;text-align:center;padding:22px;font-size:13px;}
+
+  @media(max-width:820px){
+    .admin-shell{flex-direction:column;}
+    .sidebar{width:100%;display:flex;overflow-x:auto;padding:10px;gap:4px;}
+    .sidebar .stitle{display:none;}
+    .sidebar button{white-space:nowrap;width:auto;}
+    .form-grid{grid-template-columns:1fr;}
+    .navlinks span.hide-mobile{display:none;}
+    .hero h1{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="topnav">
+  <div class="brand" id="brandLogo" onclick="handleLogoClick()" style="cursor:pointer;">
+    <span class="seal">JQ</span>
+    <span>Jobs with Qadir<small>Official Job Portal</small></span>
+  </div>
+  <nav class="navlinks">
+    <button id="navHome" class="active" onclick="goTo('home')">Browse Jobs</button>
+    <button id="navFeatured" onclick="goTo('featured')">Expert Jobs</button>
+  </nav>
+</header>
+
+<!-- ============ PUBLIC: HOME ============ -->
+<div id="view-home">
+  <section class="hero">
+    <div class="hero-brand">
+      <span class="seal hero-seal">JQ</span>
+      <h1 class="hero-title">Jobs with Qadir</h1>
+    </div>
+    <p class="hero-success-en">Your success story starts with the right opportunity.</p>
+    <p class="hero-success-ur">آپ کی کامیابی کی کہانی صحیح موقع سے شروع ہوتی ہے۔</p>
+    <div class="searchbar">
+      <input id="searchInput" type="text" placeholder="Search job title or organization..." oninput="renderJobs()">
+      <select id="categoryFilter" onchange="renderJobs()">
+        <option value="">All Categories</option>
+      </select>
+      <button onclick="renderJobs()">Search</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-title">
+      <h2 id="listTitle">All Open Positions</h2>
+      <span class="count" id="listCount"></span>
+    </div>
+    <div class="job-grid" id="jobGrid"></div>
+  </main>
+</div>
+
+<!-- ============ PUBLIC: JOB DETAIL MODAL ============ -->
+<div id="jobModalOverlay" class="overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="mTitle"></h2>
+        <div class="company" id="mCompany"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="mImage" class="hidden" style="width:100%;border-radius:10px;margin-bottom:16px;border:1px solid var(--line);">
+      <div class="meta-row" id="mMeta"></div>
+      <h4>Job Description</h4>
+      <p id="mDesc"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+      <a id="mApply" class="btn btn-gold" href="#" target="_blank" rel="noopener">Apply Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN: LOGIN ============ -->
+<div id="view-adminGate" class="hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <span class="seal">JQ</span>
+      <h2>Admin Login</h2>
+      <p class="sub">Sign in to manage Jobs with Qadir.</p>
+      <div id="loginError"></div>
+      <div class="field">
+        <label>Username</label>
+        <input id="loginUser" type="text" placeholder="admin">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-navy" style="width:100%;padding:12px;" onclick="attemptLogin()">Sign In</button>
+      <p class="hint">Default: <b>admin</b> / <b>Admin@123</b> — change it after logging in.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN: DASHBOARD SHELL ============ -->
+<div id="view-admin" class="hidden">
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="stitle">Dashboard</div>
+      <button class="admin-nav active" data-tab="overview" onclick="setAdminTab('overview')">📊 Overview</button>
+      <div class="stitle">Jobs</div>
+      <button class="admin-nav" data-tab="manage" onclick="setAdminTab('manage')">🗂 Manage Jobs</button>
+      <button class="admin-nav" data-tab="add" onclick="setAdminTab('add')">➕ Upload Job</button>
+      <button class="admin-nav" data-tab="expert" onclick="setAdminTab('expert')">⭐ Expert Jobs (24)</button>
+      <button class="admin-nav" data-tab="categories" onclick="setAdminTab('categories')">🏷 Categories</button>
+      <div class="stitle">Settings</div>
+      <button class="admin-nav" data-tab="appearance" onclick="setAdminTab('appearance')">🎨 Appearance</button>
+      <button class="admin-nav" data-tab="account" onclick="setAdminTab('account')">🔒 Change Password</button>
+      <div class="stitle">&nbsp;</div>
+      <button onclick="logout()">↩ Logout</button>
+    </aside>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</div>
+
+<footer>© 2026 Jobs with Qadir. All rights reserved.</footer>
+
+<!-- ============ CUSTOM CONFIRM MODAL (replaces window.confirm) ============ -->
+<div id="confirmOverlay" class="overlay hidden">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-body" style="padding-top:26px;">
+      <h3 style="color:var(--navy);margin-bottom:8px;" id="confirmTitle">Are you sure?</h3>
+      <p style="font-size:13.5px;color:var(--text-mute);" id="confirmText"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeConfirm(false)">Cancel</button>
+      <button class="btn btn-danger" id="confirmOkBtn" onclick="closeConfirm(true)">Yes, Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========================================================================
+   DATA LAYER (localStorage)
+======================================================================== */
+const LS_JOBS = 'jwq_jobs';
+const LS_ADMIN = 'jwq_admin';
+const LS_THEME = 'jwq_theme';
+const LS_CATS  = 'jwq_categories';
+
+function loadJobs(){
+  let j = localStorage.getItem(LS_JOBS);
+  if(!j){
+    const seed = [
+      {id:cryptoId(),title:'Frontend Developer',company:'Nova Tech Solutions',description:'We are looking for a skilled Frontend Developer experienced in HTML, CSS, JavaScript and modern frameworks. You will build responsive, accessible interfaces and collaborate closely with design and backend teams.',qualification:'BS Computer Science / BSIT',posts:'2',ageLimit:'22-35 years',gender:'Both',location:'Karachi, Pakistan',category:'IT',applyLink:'https://example.com/apply/frontend',deadline:'2026-08-30',image:'',featured:true,postedDate:todayStr()},
+      {id:cryptoId(),title:'Government Data Entry Operator',company:'Sindh Public Service',description:'Government department requires a Data Entry Operator for record management and documentation. Candidates must have basic computer skills and typing speed of 35+ WPM.',qualification:'Intermediate / Bachelor',posts:'10',ageLimit:'18-30 years',gender:'Both',location:'Hyderabad, Pakistan',category:'Government',applyLink:'https://example.com/apply/dataentry',deadline:'2026-08-15',image:'',featured:true,postedDate:todayStr()},
+      {id:cryptoId(),title:'Remote Customer Support Executive',company:'GlobalDesk Inc.',description:'Fully remote role supporting customers via chat and email. Must have excellent written English and availability for evening shifts.',qualification:'Intermediate or above',posts:'5',ageLimit:'18-40 years',gender:'Both',location:'Remote',category:'Remote',applyLink:'https://example.com/apply/support',deadline:'2026-09-10',image:'',featured:false,postedDate:todayStr()},
+      {id:cryptoId(),title:'Accountant',company:'Qadir & Associates',description:'Private firm seeking an experienced Accountant for bookkeeping, tax filing, and financial reporting. ACCA/CA-Inter preferred.',qualification:'ACCA / CA-Inter / B.Com',posts:'1',ageLimit:'25-40 years',gender:'Both',location:'Lahore, Pakistan',category:'Private',applyLink:'https://example.com/apply/accountant',deadline:'2026-08-20',image:'',featured:false,postedDate:todayStr()}
+    ];
+    localStorage.setItem(LS_JOBS, JSON.stringify(seed));
+    return seed;
+  }
+  return JSON.parse(j);
+}
+function saveJobs(jobs){ localStorage.setItem(LS_JOBS, JSON.stringify(jobs)); }
+
+function loadAdmin(){
+  let a = localStorage.getItem(LS_ADMIN);
+  if(!a){
+    const seed = {username:'admin', password:'Admin@123'};
+    localStorage.setItem(LS_ADMIN, JSON.stringify(seed));
+    return seed;
+  }
+  return JSON.parse(a);
+}
+function saveAdmin(a){ localStorage.setItem(LS_ADMIN, JSON.stringify(a)); }
+
+function loadCats(){
+  let c = localStorage.getItem(LS_CATS);
+  if(!c){
+    const seed = ['IT','Government','Private','Remote','Education','Healthcare'];
+    localStorage.setItem(LS_CATS, JSON.stringify(seed));
+    return seed;
+  }
+  return JSON.parse(c);
+}
+function saveCats(c){ localStorage.setItem(LS_CATS, JSON.stringify(c)); }
+
+const THEMES = {
+  navy:   {name:'Corporate Navy', navy:'#0B1F3A', navy2:'#123B6D', gold:'#C9A227'},
+  emerald:{name:'Emerald Trust',  navy:'#0C3B2E', navy2:'#145C46', gold:'#D8B23A'},
+  slate:  {name:'Slate Modern',   navy:'#1F2937', navy2:'#374151', gold:'#3B82F6'},
+  maroon: {name:'Maroon Official',navy:'#3B0F1F', navy2:'#5C1A30', gold:'#D4A24C'}
+};
+function loadTheme(){ return localStorage.getItem(LS_THEME) || 'navy'; }
+function applyTheme(key){
+  const t = THEMES[key] || THEMES.navy;
+  document.documentElement.style.setProperty('--navy', t.navy);
+  document.documentElement.style.setProperty('--navy-2', t.navy2);
+  document.documentElement.style.setProperty('--gold', t.gold);
+  localStorage.setItem(LS_THEME, key);
+}
+
+function cryptoId(){ return 'j_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+/* ---- Custom confirm (replaces window.confirm, which some preview frames block) ---- */
+let _confirmResolve = null;
+function askConfirm(text){
+  document.getElementById('confirmText').textContent = text;
+  document.getElementById('confirmOverlay').classList.remove('hidden');
+  return new Promise(resolve=>{ _confirmResolve = resolve; });
+}
+function closeConfirm(result){
+  document.getElementById('confirmOverlay').classList.add('hidden');
+  if(_confirmResolve){ _confirmResolve(result); _confirmResolve=null; }
+}
+
+/* ========================================================================
+   STATE
+======================================================================== */
+let jobs = loadJobs();
+let categories = loadCats();
+let isAdminLoggedIn = false;
+let currentAdminTab = 'overview';
+
+/* ========================================================================
+   NAVIGATION
+======================================================================== */
+function goTo(view){
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-adminGate').classList.add('hidden');
+  document.getElementById('view-admin').classList.add('hidden');
+  document.getElementById('navHome').classList.remove('active');
+  document.getElementById('navFeatured').classList.remove('active');
+
+  if(view==='home'){
+    document.getElementById('view-home').classList.remove('hidden');
+    document.getElementById('navHome').classList.add('active');
+    document.getElementById('listTitle').textContent='All Open Positions';
+    renderJobs(false);
+  } else if(view==='featured'){
+    document.getElementById('view-home').classList.remove('hidden');
+    document.getElementById('navFeatured').classList.add('active');
+    document.getElementById('listTitle').textContent='Expert Jobs';
+    renderJobs(true);
+  } else if(view==='adminGate'){
+    document.getElementById('view-adminGate').classList.remove('hidden');
+  } else if(view==='adminDash'){
+    document.getElementById('view-admin').classList.remove('hidden');
+    renderAdminTab();
+  }
+  window.scrollTo(0,0);
+}
+
+/* ========================================================================
+   PUBLIC: RENDER JOBS
+======================================================================== */
+function populateCategoryFilter(){
+  const sel = document.getElementById('categoryFilter');
+  sel.innerHTML = '<option value="">All Categories</option>' +
+    categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+}
+
+function renderJobs(featuredOnly){
+  if(featuredOnly===undefined){
+    featuredOnly = document.getElementById('navFeatured').classList.contains('active');
+  }
+  const q = (document.getElementById('searchInput').value||'').toLowerCase();
+  const cat = document.getElementById('categoryFilter').value;
+  let list = jobs.filter(j=>{
+    if(featuredOnly && !j.featured) return false;
+    if(cat && j.category!==cat) return false;
+    if(q && !(j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a,b)=> (b.postedDate||'').localeCompare(a.postedDate||''));
+
+  document.getElementById('listCount').textContent = list.length + (list.length===1?' job found':' jobs found');
+  const grid = document.getElementById('jobGrid');
+
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <span class="seal">JQ</span>
+      <h3>No jobs found</h3>
+      <p>Try a different search term or check back soon for new listings.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(j=>`
+    <div class="job-card">
+      ${j.image ? `<img class="thumb" src="${j.image}" alt="${esc(j.title)} advertisement">` : `<div class="thumb-placeholder"></div>`}
+      <div class="cardbody">
+        <div class="top">
+          <div>
+            <h3>${esc(j.title)}</h3>
+            <div class="company">${esc(j.company)}</div>
+          </div>
+          ${j.featured?'<span class="seal" title="Expert Job">★</span>':''}
+        </div>
+        <div class="meta">
+          <span class="tag">📍 ${esc(j.location)}</span>
+          <span class="tag cat">${esc(j.category)}</span>
+          <span class="tag posts">👥 ${esc(j.posts||'1')} post(s)</span>
+          <span class="tag">⏳ ${esc(j.deadline||'Open')}</span>
+        </div>
+        <div class="desc">${esc(j.description)}</div>
+        <div class="bottom">
+          <button class="btn btn-navy btn-sm" onclick="openModal('${j.id}')">View & Apply</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id){
+  const j = jobs.find(x=>x.id===id);
+  if(!j) return;
+  document.getElementById('mTitle').textContent = j.title;
+  document.getElementById('mCompany').textContent = j.company;
+  const imgEl = document.getElementById('mImage');
+  if(j.image){ imgEl.src = j.image; imgEl.classList.remove('hidden'); } else { imgEl.classList.add('hidden'); }
+  document.getElementById('mMeta').innerHTML = `
+    <span class="tag">📍 ${esc(j.location)}</span>
+    <span class="tag cat">${esc(j.category)}</span>
+    <span class="tag">🎓 ${esc(j.qualification||'Not specified')}</span>
+    <span class="tag posts">👥 ${esc(j.posts||'1')} post(s)</span>
+    <span class="tag">🎂 Age: ${esc(j.ageLimit||'Not specified')}</span>
+    <span class="tag">⚧ ${esc(j.gender||'Any')}</span>
+    <span class="tag">⏳ Last Date: ${esc(j.deadline||'Open')}</span>
+  `;
+  document.getElementById('mDesc').textContent = j.description;
+  document.getElementById('mApply').href = j.applyLink || '#';
+  document.getElementById('jobModalOverlay').classList.remove('hidden');
+}
+function closeModal(){ document.getElementById('jobModalOverlay').classList.add('hidden'); }
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ========================================================================
+   ADMIN: LOGIN / LOGOUT
+======================================================================== */
+function attemptLogin(){
+  const admin = loadAdmin();
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const errBox = document.getElementById('loginError');
+  if(u===admin.username && p===admin.password){
+    isAdminLoggedIn = true;
+    errBox.innerHTML='';
+    document.getElementById('loginUser').value='';
+    document.getElementById('loginPass').value='';
+    goTo('adminDash');
+  } else {
+    errBox.innerHTML = '<div class="error-msg">Invalid username or password.</div>';
+  }
+}
+function logout(){
+  isAdminLoggedIn = false;
+  goTo('home');
+}
+
+/* ========================================================================
+   ADMIN: TABS
+======================================================================== */
+function setAdminTab(tab){
+  currentAdminTab = tab;
+  document.querySelectorAll('.admin-nav').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  renderAdminTab();
+}
+
+function renderAdminTab(){
+  const c = document.getElementById('adminContent');
+  if(currentAdminTab==='overview') return renderOverview(c);
+  if(currentAdminTab==='manage') return renderManage(c);
+  if(currentAdminTab==='add') return renderAddJob(c);
+  if(currentAdminTab==='expert') return renderExpert(c);
+  if(currentAdminTab==='categories') return renderCategories(c);
+  if(currentAdminTab==='appearance') return renderAppearance(c);
+  if(currentAdminTab==='account') return renderAccount(c);
+}
+
+function renderOverview(c){
+  const total = jobs.length;
+  const featured = jobs.filter(j=>j.featured).length;
+  const expired = jobs.filter(j=> j.deadline && j.deadline < todayStr()).length;
+  const active = total - expired;
+  c.innerHTML = `
+    <h1>Dashboard Overview</h1>
+    <div class="sub">Welcome back, Admin. Here's what's happening on Jobs with Qadir.</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num">${total}</div><div class="label">Total Jobs Posted</div></div>
+      <div class="stat-card"><div class="num">${active}</div><div class="label">Active Jobs</div></div>
+      <div class="stat-card"><div class="num">${expired}</div><div class="label">Expired Jobs</div></div>
+      <div class="stat-card"><div class="num">${featured} / 24</div><div class="label">Expert Jobs Used</div></div>
+    </div>
+    <div class="panel">
+      <h3>Recently Posted</h3>
+      <table>
+        <thead><tr><th>Title</th><th>Company</th><th>Category</th><th>Posted</th></tr></thead>
+        <tbody>
+          ${jobs.slice().sort((a,b)=>b.postedDate.localeCompare(a.postedDate)).slice(0,5).map(j=>`
+            <tr><td>${esc(j.title)}</td><td>${esc(j.company)}</td><td>${esc(j.category)}</td><td>${esc(j.postedDate)}</td></tr>
+          `).join('') || '<tr><td colspan="4">No jobs yet.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderManage(c){
+  c.innerHTML = `
+    <h1>Manage Jobs</h1>
+    <div class="sub">Edit, delete, or feature any job listing.</div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Title</th><th>Company</th><th>Category</th><th>Deadline</th><th>Featured</th><th>Actions</th></tr></thead>
+        <tbody id="manageTableBody"></tbody>
+      </table>
+    </div>
+  `;
+  const body = document.getElementById('manageTableBody');
+  if(jobs.length===0){ body.innerHTML='<tr><td colspan="6">No jobs posted yet. Go to "Upload Job".</td></tr>'; return; }
+  body.innerHTML = jobs.map(j=>`
+    <tr>
+      <td>${esc(j.title)}</td>
+      <td>${esc(j.company)}</td>
+      <td>${esc(j.category)}</td>
+      <td>${esc(j.deadline||'-')}</td>
+      <td><span class="badge ${j.featured?'on':'off'}">${j.featured?'Featured':'Standard'}</span></td>
+      <td class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="editJob('${j.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteJob('${j.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function deleteJob(id){
+  const ok = await askConfirm('Delete this job permanently? This cannot be undone.');
+  if(!ok) return;
+  jobs = jobs.filter(j=>j.id!==id);
+  saveJobs(jobs);
+  renderManage(document.getElementById('adminContent'));
+}
+
+let editingJobId = null;
+function editJob(id){
+  editingJobId = id;
+  setAdminTab('add');
+}
+
+function renderAddJob(c){
+  const editing = editingJobId ? jobs.find(j=>j.id===editingJobId) : null;
+  c.innerHTML = `
+    <h1>${editing?'Edit Job':'Upload New Job'}</h1>
+    <div class="sub">${editing?'Update the details below.':'Fill in the job advertisement details below.'}</div>
+    <div class="panel">
+      <div id="jobFormMsg"></div>
+      <table class="job-table-form">
+        <tr>
+          <td class="label-cell">Job Title</td>
+          <td class="input-cell"><input id="fTitle" value="${editing?esc(editing.title):''}" placeholder="e.g. Frontend Developer"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Organization / Company</td>
+          <td class="input-cell"><input id="fCompany" value="${editing?esc(editing.company):''}" placeholder="e.g. Nova Tech Solutions"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Location</td>
+          <td class="input-cell"><input id="fLocation" value="${editing?esc(editing.location):''}" placeholder="e.g. Karachi, Pakistan"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Qualification</td>
+          <td class="input-cell"><input id="fQualification" value="${editing?esc(editing.qualification):''}" placeholder="e.g. BS Computer Science"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Number of Posts</td>
+          <td class="input-cell"><input id="fPosts" type="number" min="1" value="${editing?esc(editing.posts):'1'}" placeholder="e.g. 5"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Last Date to Apply</td>
+          <td class="input-cell"><input id="fDeadline" type="date" value="${editing?editing.deadline:''}"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Age Limit</td>
+          <td class="input-cell"><input id="fAgeLimit" value="${editing?esc(editing.ageLimit):''}" placeholder="e.g. 22-35 years"></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Gender</td>
+          <td class="input-cell">
+            <select id="fGender">
+              <option value="Male" ${editing&&editing.gender==='Male'?'selected':''}>Male</option>
+              <option value="Female" ${editing&&editing.gender==='Female'?'selected':''}>Female</option>
+              <option value="Both" ${editing&&editing.gender==='Both'?'selected':''}>Both (Male & Female)</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">Category</td>
+          <td class="input-cell">
+            <select id="fCategory">${categories.map(cat=>`<option value="${esc(cat)}" ${editing&&editing.category===cat?'selected':''}>${esc(cat)}</option>`).join('')}</select>
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">Apply Link (URL)</td>
+          <td class="input-cell"><input id="fApplyLink" value="${editing?esc(editing.applyLink):''}" placeholder="https://..."></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Job Description</td>
+          <td class="input-cell"><textarea id="fDesc" placeholder="Full job description, responsibilities, requirements...">${editing?esc(editing.description):''}</textarea></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Job Advertisement Picture</td>
+          <td class="input-cell">
+            <input type="file" id="fImageInput" accept="image/*" class="native-file-input" onchange="handleImageUpload(event)">
+            <div id="uploadPreviewWrap" class="${editing&&editing.image?'':'hidden'}" style="margin-top:10px;">
+              <img id="uploadPreview" src="${editing&&editing.image?editing.image:''}" style="max-height:140px;border-radius:8px;border:1px solid var(--line);">
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">Mark as Expert Job</td>
+          <td class="input-cell">
+            <select id="fFeatured">
+              <option value="no" ${editing&&!editing.featured?'selected':''}>No</option>
+              <option value="yes" ${editing&&editing.featured?'selected':''}>Yes (max 24)</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+      <div style="margin-top:18px;display:flex;gap:10px;">
+        <button class="btn btn-navy" onclick="submitJob()">${editing?'Save Changes':'Publish Job'}</button>
+        ${editing?'<button class="btn btn-ghost" onclick="cancelEdit()">Cancel</button>':''}
+      </div>
+    </div>
+  `;
+  _uploadedImage = editing && editing.image ? editing.image : '';
+}
+
+let _uploadedImage = '';
+function handleImageUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    _uploadedImage = ev.target.result;
+    document.getElementById('uploadPreview').src = _uploadedImage;
+    document.getElementById('uploadPreviewWrap').classList.remove('hidden');
+  };
+  reader.onerror = function(){
+    document.getElementById('jobFormMsg').innerHTML = '<div class="error-msg">Could not read the image. Please try a different photo.</div>';
+  };
+  reader.readAsDataURL(file);
+}
+
+function cancelEdit(){ editingJobId = null; _uploadedImage=''; setAdminTab('add'); }
+
+function submitJob(){
+  const title = document.getElementById('fTitle').value.trim();
+  const company = document.getElementById('fCompany').value.trim();
+  const location = document.getElementById('fLocation').value.trim();
+  const qualification = document.getElementById('fQualification').value.trim();
+  const posts = document.getElementById('fPosts').value.trim() || '1';
+  const category = document.getElementById('fCategory').value;
+  const deadline = document.getElementById('fDeadline').value;
+  const ageLimit = document.getElementById('fAgeLimit').value.trim();
+  const gender = document.getElementById('fGender').value;
+  const applyLink = document.getElementById('fApplyLink').value.trim();
+  const description = document.getElementById('fDesc').value.trim();
+  const wantsFeatured = document.getElementById('fFeatured').value === 'yes';
+  const msgBox = document.getElementById('jobFormMsg');
+
+  if(!title || !company || !description || !applyLink){
+    msgBox.innerHTML = '<div class="error-msg">Please fill in Job Title, Organization, Apply Link and Description.</div>';
+    return;
+  }
+
+  const currentFeaturedCount = jobs.filter(j=> j.featured && j.id!==editingJobId).length;
+  if(wantsFeatured && currentFeaturedCount>=24){
+    msgBox.innerHTML = '<div class="error-msg">Expert Jobs limit reached (24). Remove one before adding another.</div>';
+    return;
+  }
+
+  const image = _uploadedImage || '';
+
+  if(editingJobId){
+    const j = jobs.find(x=>x.id===editingJobId);
+    Object.assign(j,{title,company,location,qualification,posts,category,deadline,ageLimit,gender,applyLink,description,image,featured:wantsFeatured});
+    editingJobId = null;
+  } else {
+    jobs.push({id:cryptoId(),title,company,location,qualification,posts,category,deadline,ageLimit,gender,applyLink,description,image,featured:wantsFeatured,postedDate:todayStr()});
+  }
+  saveJobs(jobs);
+  _uploadedImage = '';
+  msgBox.innerHTML = '<div class="success-msg">Job saved successfully.</div>';
+  setTimeout(()=>setAdminTab('manage'), 500);
+}
+
+function renderExpert(c){
+  const featured = jobs.filter(j=>j.featured);
+  c.innerHTML = `
+    <h1>Expert Jobs</h1>
+    <div class="sub">${featured.length} of 24 slots used. These appear under the "Expert Jobs" tab on the public site.</div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Title</th><th>Company</th><th>Category</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${featured.map(j=>`
+            <tr>
+              <td>${esc(j.title)}</td><td>${esc(j.company)}</td><td>${esc(j.category)}</td>
+              <td><button class="btn btn-ghost btn-sm" onclick="toggleFeatured('${j.id}')">Remove from Expert</button></td>
+            </tr>
+          `).join('') || '<tr><td colspan="4">No expert jobs yet.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Add from existing jobs</h3>
+      <table>
+        <thead><tr><th>Title</th><th>Company</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${jobs.filter(j=>!j.featured).map(j=>`
+            <tr><td>${esc(j.title)}</td><td>${esc(j.company)}</td>
+            <td><button class="btn btn-navy btn-sm" onclick="toggleFeatured('${j.id}')">Add to Expert</button></td></tr>
+          `).join('') || '<tr><td colspan="3">All jobs are already featured.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function toggleFeatured(id){
+  const j = jobs.find(x=>x.id===id);
+  if(!j) return;
+  if(!j.featured && jobs.filter(x=>x.featured).length>=24){ document.getElementById('adminContent').insertAdjacentHTML('afterbegin','<div class="error-msg">Expert Jobs limit reached (24). Remove one first.</div>'); return; }
+  j.featured = !j.featured;
+  saveJobs(jobs);
+  renderExpert(document.getElementById('adminContent'));
+}
+
+function renderCategories(c){
+  c.innerHTML = `
+    <h1>Categories</h1>
+    <div class="sub">Manage job categories used across the site.</div>
+    <div class="panel">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+        ${categories.map(cat=>`<span class="tag cat" style="display:flex;gap:8px;align-items:center;">${esc(cat)} <button onclick="removeCategory('${esc(cat)}')" style="background:none;color:var(--danger);font-weight:800;">✕</button></span>`).join('')}
+      </div>
+      <div style="display:flex;gap:10px;">
+        <input id="newCatInput" placeholder="New category name" style="flex:1;padding:10px 13px;border:1.5px solid var(--line);border-radius:8px;">
+        <button class="btn btn-navy" onclick="addCategory()">Add Category</button>
+      </div>
+    </div>
+  `;
+}
+function addCategory(){
+  const val = document.getElementById('newCatInput').value.trim();
+  if(!val) return;
+  if(categories.includes(val)){ document.getElementById('newCatInput').placeholder='Already exists — try another name'; return; }
+  categories.push(val);
+  saveCats(categories);
+  renderCategories(document.getElementById('adminContent'));
+  populateCategoryFilter();
+}
+async function removeCategory(cat){
+  const ok = await askConfirm(`Remove category "${cat}"? Jobs keep their existing category value.`);
+  if(!ok) return;
+  categories = categories.filter(c=>c!==cat);
+  saveCats(categories);
+  renderCategories(document.getElementById('adminContent'));
+  populateCategoryFilter();
+}
+
+function renderAppearance(c){
+  const current = loadTheme();
+  c.innerHTML = `
+    <h1>Appearance</h1>
+    <div class="sub">Change the site's color theme (wallpaper style).</div>
+    <div class="panel">
+      <h3>Theme</h3>
+      <div class="swatches">
+        ${Object.entries(THEMES).map(([key,t])=>`
+          <div class="swatch ${current===key?'selected':''}" style="background:linear-gradient(135deg, ${t.navy}, ${t.navy2})" title="${t.name}" onclick="chooseTheme('${key}')"></div>
+        `).join('')}
+      </div>
+      <p style="font-size:13px;color:var(--text-mute);">Selected: <b id="themeName">${THEMES[current].name}</b></p>
+    </div>
+  `;
+}
+function chooseTheme(key){
+  applyTheme(key);
+  renderAppearance(document.getElementById('adminContent'));
+}
+
+function renderAccount(c){
+  c.innerHTML = `
+    <h1>Account Settings</h1>
+    <div class="sub">Change your admin login credentials.</div>
+    <div class="panel" style="max-width:420px;">
+      <div id="accMsg"></div>
+      <div class="field"><label>Current Password</label><input id="curPass" type="password"></div>
+      <div class="field"><label>New Username</label><input id="newUser" value="${esc(loadAdmin().username)}"></div>
+      <div class="field"><label>New Password</label><input id="newPass" type="password" placeholder="Leave blank to keep current"></div>
+      <button class="btn btn-navy" onclick="changeCredentials()">Update Credentials</button>
+    </div>
+  `;
+}
+function changeCredentials(){
+  const admin = loadAdmin();
+  const cur = document.getElementById('curPass').value;
+  const newUser = document.getElementById('newUser').value.trim();
+  const newPass = document.getElementById('newPass').value;
+  const msg = document.getElementById('accMsg');
+  if(cur !== admin.password){
+    msg.innerHTML = '<div class="error-msg">Current password is incorrect.</div>';
+    return;
+  }
+  if(!newUser){
+    msg.innerHTML = '<div class="error-msg">Username cannot be empty.</div>';
+    return;
+  }
+  const updated = {username:newUser, password: newPass ? newPass : admin.password};
+  saveAdmin(updated);
+  msg.innerHTML = '<div class="success-msg">Credentials updated successfully.</div>';
+  document.getElementById('curPass').value='';
+  document.getElementById('newPass').value='';
+}
+
+/* ========================================================================
+   INIT
+======================================================================== */
+applyTheme(loadTheme());
+populateCategoryFilter();
+renderJobs(false);
+
+/* Admin access is secret — no visible button/link anywhere on the public site.
+   Two hidden ways in: (1) click the logo 5 times quickly, (2) press Ctrl+Shift+A. */
+function checkSecretAdminRoute(){
+  if(window.location.hash === '#admin-panel'){
+    goTo('adminGate');
+  }
+}
+window.addEventListener('hashchange', checkSecretAdminRoute);
+checkSecretAdminRoute();
+
+let _logoClickCount = 0;
+let _logoClickTimer = null;
+function handleLogoClick(){
+  _logoClickCount++;
+  clearTimeout(_logoClickTimer);
+  _logoClickTimer = setTimeout(()=>{ _logoClickCount = 0; }, 1500);
+  if(_logoClickCount >= 5){
+    _logoClickCount = 0;
+    goTo('adminGate');
+  }
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.ctrlKey && e.shiftKey && (e.key==='A' || e.key==='a')){
+    e.preventDefault();
+    goTo('adminGate');
+  }
+});
+</script>
+</body>
+</html>
